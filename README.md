@@ -28,6 +28,13 @@ wget -P /boot/config/plugins/dockerMan/templates-user/ \
 
 ## ihasmail
 
+> [!IMPORTANT]
+> **ihasmail ends on 7 January 2027.** Until then it gets security fixes
+> only, and after that none. Its successor is the webmail in
+> [inbuxa](https://inbuxa.org); see
+> [moving to inbuxa](https://docs.ihasmail.org/moving-to-inbuxa/). On that
+> date this template is marked deprecated.
+
 ihasmail is a mail client, not a mail server. It needs a
 [Stalwart Mail Server](https://stalw.art) 0.16 or newer that the container can
 reach, and nothing else: no database, no appdata to migrate, no IMAP or SMTP
@@ -37,8 +44,7 @@ The template runs the container read-only, as Unraid's `nobody` user, with a
 `/tmp` in memory. The one optional write is `sessions.json` under
 `/mnt/user/appdata/ihasmail`, kept so nobody is signed out when the container
 restarts or updates. Clear that path, blank `SESSION_FILE` and set
-`IMMUTABLE=1` to run with no writable path at all, which is how
-[ihasmail.com](https://ihasmail.com) runs it.
+`IMMUTABLE=1` to run with no writable path at all.
 
 Two things to set on first install:
 
